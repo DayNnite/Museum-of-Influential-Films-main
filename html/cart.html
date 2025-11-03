@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Museum Cart</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/cart.css" />
+</head>
+<body class="bg">
+  <header class="topbar">
+    <h1 class="site-title">Your Cart</h1>
+    <nav class="primary-nav">
+      <button onclick="location.href='../index.html'">Home</button>
+      <button onclick="location.href='staff.html'">Staff</button>
+      <button onclick="location.href='collections.html'">Collections</button>
+      <button onclick="location.href='shop.html'">Shop</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <label><input type="checkbox" id="memberToggle"> Member (15% off)</label>
+    </section>
+
+    <div id="cart-root"></div>
+
+    <div class="cart-actions">
+      <button id="keepShopping">Keep Shopping</button>
+      <button id="clearCart">Clear Cart</button>
+    </div>
+  </main>
+
+  <footer class="panel" style="margin-bottom:2rem">
+    <p class="ai-credit">The content in this gallery was entirely created by AI under human direction, then curated, reviewed, and edited by a human before publishing.</p>
+  </footer>
+
+  <script src="../js/shop.js"></script>
+  <script src="../js/cart.js"></script>
+</body>
+</html>
