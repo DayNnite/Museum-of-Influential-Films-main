@@ -1,0 +1,241 @@
+:root {
+  --ink: #010204;           /* Text color */
+  --paper: rgba(250, 250, 250, 0.437);
+  --accent: #091c3b;        /* Blue accent */
+  --radius: 14px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* GENERAL RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.bg {
+  margin: 0;
+  font-family:  'Courier New', Courier, monospace;
+  font-size: 16px;
+  color: var(--ink);
+  min-height: 100vh;
+
+
+  /* Background setup */
+  background-image:
+    linear-gradient(rgba(15, 20, 30, 0.55), rgba(15, 20, 30, 0.55)),
+    url("../images/collections/photo.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;        /* fills the screen */
+  background-attachment: fixed;  /* stays still on scroll */
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.topbar {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  text-align: center;
+  padding: 1rem 0 1.2rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  font-family:'Courier New', Courier, monospace
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.primary-nav {
+  margin-top: 0.5rem;
+}
+
+.primary-nav button {
+  background: #e5e7eb;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius);
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  font-weight: 500;
+  margin: 0 0.25rem;
+  transition: 0.3s;
+  font-family: 'Courier New', Courier, monospace;
+  font-style:normal
+}
+
+.primary-nav button:hover {
+  background: var(--accent);
+  color: rgb(250, 250, 250);
+}
+
+/* MAIN CONTAINER */
+.wrap {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* PANEL STYLES (TRANSLUCENT CARDS) */
+.panel {
+  background: var(--paper);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px) saturate(130%);
+  margin-bottom: 1rem;
+}
+
+.hero h2 {
+  margin-top: 0;
+  font:100
+}
+.founder-photo {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.founder-photo img {
+  width: 320px;
+  height: auto;
+  border-radius: 0%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+
+.founder-photo figcaption {
+  font-size: 0.95rem;
+  color: #ccc;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+/* ===== Staff Alternating Layout ===== */
+.staff-list {
+  display: grid;
+  gap: 10px;
+}
+
+/* Each row is a two-column grid: media + bio */
+.staff-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr; /* image : text */
+  gap: 1opx;
+  align-items: center;
+}
+
+/* Swap order on even rows so image appears on the right */
+.staff-row:nth-child(even) .staff-media { order: 2; }
+.staff-row:nth-child(even) .staff-bio   { order: 1; }
+
+/* Media block */
+.staff-media img {
+  width: 100%;
+  max-width: 320px;
+  height: 420px;
+  display: block;
+  border-radius: 12px;
+  /* keep a consistent visual height; crop gently if needed */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18);
+}
+
+/* Bio block */
+.staff-bio h3 {
+  margin: 0 0 .25rem;
+  font-size: 1.25rem;
+}
+.staff-bio .role {
+  margin: 0 0 .6rem;
+  color: var(--accent);
+}
+.staff-bio .facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.staff-bio .facts li + li {
+  margin-top: 4%;
+}
+
+/* Responsive stack */
+  .staff-row {
+    grid-template-columns: 1fr; /* stack */
+  }
+  .staff-row:nth-child(even) .staff-media,
+  .staff-row:nth-child(even) .staff-bio {
+    order: initial; /* natural stack order on mobile */
+  }
+  /* ===== Modal Overlay ===== */
+.modal {
+  position: fixed;           /* sit on top of the page */
+  inset: 0;                  /* top:0 right:0 bottom:0 left:0 */
+  display: none;             /* JS toggles to block */
+  align-items: center;       /* center vertically */
+  justify-content: center;   /* center horizontally */
+  background: rgba(0,0,0,.6);
+  z-index: 1000;
+  padding: 2rem;             /* breathing room on small screens */
+}
+
+/* ===== Modal Panel ===== */
+.modal .modal-content {
+  background: #fff;
+  width: min(720px, 92vw);
+  max-height: 85vh;
+  overflow: auto;            /* scroll inside modal, not page */
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  line-height: 1.6;
+}
+
+/* Close button */
+.close-modal {
+  position: sticky;          /* sticks at the top while scrolling */
+  top: 0;
+  margin-left: auto;
+  font-size: 1.25rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+/* ===== HISTORIES SECTION ===== */
+#histories {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 3px solid #555;
+}
+
+#histories h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #eee;
+}
+
+#histories article {
+  background-color: rgba(0,0,0,0.5);
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+#histories h3 {
+  color: #ffec8b;
+  margin-bottom: 0.8rem;
+}
+
+#histories p {
+  color: #ddd;
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+
+  
